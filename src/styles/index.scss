@@ -1,0 +1,138 @@
+@use './variables.scss' as *;
+
+// ---------- 基础重置与排版 ----------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: $color-bg;
+  color: $color-text;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+// ---------- Element Plus 主题覆盖：统一圆角、主色、交互反馈 ----------
+:root {
+  --el-color-primary: #{$color-primary};
+  --el-color-primary-light-3: #{$color-primary-light};
+  --el-color-primary-dark-2: #{$color-primary-dark};
+  --el-border-radius-base: #{$radius-md};
+}
+
+.el-button {
+  border-radius: $radius-md;
+  transition: background-color $transition-fast, border-color $transition-fast,
+    color $transition-fast, transform $transition-fast, box-shadow $transition-fast;
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  &:active:not(:disabled) {
+    transform: translateY(0);
+  }
+}
+
+.el-input__wrapper,
+.el-select .el-select__wrapper {
+  border-radius: $radius-md;
+  transition: box-shadow $transition-fast, border-color $transition-fast;
+  &:hover {
+    box-shadow: 0 0 0 1px $color-primary-light inset;
+  }
+}
+.el-input__wrapper.is-focus,
+.el-select .el-select__wrapper.is-focused {
+  box-shadow: 0 0 0 2px $color-primary-soft;
+}
+
+.el-card {
+  border-radius: $radius-lg;
+  border: none;
+  box-shadow: $shadow-sm;
+  transition: box-shadow $transition-normal, transform $transition-normal;
+  &:hover {
+    box-shadow: $shadow-md;
+  }
+}
+
+.el-form-item__label {
+  color: $color-text-secondary;
+}
+.el-form-item {
+  margin-bottom: $spacing-lg;
+}
+
+.el-drawer__header {
+  margin-bottom: $spacing-lg;
+  padding-bottom: $spacing-md;
+  border-bottom: 1px solid $color-border-light;
+  color: $color-text;
+}
+.el-drawer__body {
+  color: $color-text-secondary;
+}
+
+.el-empty__description {
+  color: $color-text-muted;
+}
+
+// 页面通用：留白与最大宽度（移动端防止标题/内容被裁切）
+.page-container {
+  width: 100%;
+  max-width: $content-max;
+  margin: 0 auto;
+  padding: $spacing-xl $spacing-lg;
+  box-sizing: border-box;
+  min-width: 0;
+  overflow-x: visible;
+  @media (max-width: 768px) {
+    padding: $spacing-lg $spacing-md;
+  }
+  @media (max-width: 480px) {
+    padding: $spacing-md 16px;
+  }
+}
+
+.page-title {
+  margin: 0 0 $spacing-lg;
+  padding: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: $color-text;
+  letter-spacing: -0.02em;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  @media (max-width: 768px) {
+    font-size: 1.5rem;
+    margin-bottom: $spacing-md;
+  }
+  @media (max-width: 480px) {
+    font-size: 1.375rem;
+    margin-bottom: $spacing-sm;
+  }
+}
+
+.page-section {
+  margin-bottom: $spacing-2xl;
+}
